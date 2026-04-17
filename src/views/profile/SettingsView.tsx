@@ -3,18 +3,17 @@
 import ProfileForm from "@/components/form/ProfileFom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Switch } from "@/components/ui/switch";
 import { useTRPC } from "@/trpc/client";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useTheme } from "next-themes";
+// import { useTheme } from "next-themes";
 import Link from "next/link";
 
 const SettingsView = () => {
-  const { theme, setTheme } = useTheme();
+  // const { theme, setTheme } = useTheme();
   const trpc = useTRPC();
 
   const { data: user } = useSuspenseQuery(
-    trpc.profile.getProfile.queryOptions()
+    trpc.profile.getProfile.queryOptions(),
   );
 
   return (
@@ -35,7 +34,7 @@ const SettingsView = () => {
         </CardHeader>
 
         <CardContent className="space-y-6">
-          <div className="flex max-md:flex-col justify-center">
+          {/* <div className="flex max-md:flex-col justify-center">
             <div className="flex flex-col">
               <h3 className="font-bold">Change Email</h3>
               <p className="text-sm text-muted-foreground">
@@ -51,7 +50,7 @@ const SettingsView = () => {
             >
               Change Email
             </Button>
-          </div>
+          </div> */}
 
           <div className="flex max-md:flex-col justify-center">
             <div className="flex flex-col">
@@ -71,13 +70,13 @@ const SettingsView = () => {
             </Button>
           </div>
 
-          <div className="flex justify-between">
+          {/* <div className="flex justify-between">
             <h3 className="font-bold">Dark Mode</h3>
             <Switch
               checked={theme === "dark"}
               onCheckedChange={(val) => setTheme(val ? "dark" : "light")}
             />
-          </div>
+          </div> */}
         </CardContent>
       </Card>
 
