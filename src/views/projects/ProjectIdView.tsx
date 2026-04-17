@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { allowedAdmin } from "@/lib/utils";
 import { useTRPC } from "@/trpc/client";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { BarChartIcon, PencilIcon } from "lucide-react";
+import { PencilIcon } from "lucide-react";
 import Link from "next/link";
 
 interface Props {
@@ -17,11 +17,11 @@ const ProjectIdView = ({ projectId, workspaceId }: Props) => {
   const trpc = useTRPC();
 
   const { data: project } = useSuspenseQuery(
-    trpc.project.getOne.queryOptions({ workspaceId, projectId })
+    trpc.project.getOne.queryOptions({ workspaceId, projectId }),
   );
 
   const { data: role } = useSuspenseQuery(
-    trpc.workspace.getRole.queryOptions({ workspaceId })
+    trpc.workspace.getRole.queryOptions({ workspaceId }),
   );
 
   const isAdmin = allowedAdmin.includes(role);
@@ -39,7 +39,7 @@ const ProjectIdView = ({ projectId, workspaceId }: Props) => {
         </div>
 
         <div className="flex items-center gap-x-4">
-          <Button
+          {/* <Button
             variant="secondary"
             size="sm"
             asChild
@@ -49,7 +49,7 @@ const ProjectIdView = ({ projectId, workspaceId }: Props) => {
             >
               <BarChartIcon className="size-4 mr-2" /> Analytics
             </Link>
-          </Button>
+          </Button> */}
 
           {isAdmin && (
             <Button
